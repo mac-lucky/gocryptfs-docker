@@ -1,4 +1,4 @@
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS builder
 
 ARG GOCRYPTFS_VERSION=2.7.0
 # gocryptfs v2.6.1 pins golang.org/x/crypto v0.33.0, which carries a batch of
