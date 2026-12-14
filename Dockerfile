@@ -8,7 +8,7 @@ ARG GOCRYPTFS_VERSION=2.7.0
 # bumped x/crypto; no release carries it yet, so do the bump here.
 # Renovate keeps this current - see .github/renovate.json. Keep the "v" in the
 # value: the version it writes back is a Go module version, prefix included.
-ARG XCRYPTO_VERSION=v0.59.0
+ARG XCRYPTO_VERSION=v0.60.0
 
 RUN apk add --no-cache bash gcc git musl-dev openssl-dev
 
@@ -30,7 +30,7 @@ RUN go get "golang.org/x/crypto@${XCRYPTO_VERSION}" && \
       . && \
     /go/bin/gocryptfs -version
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 COPY --from=builder /go/bin/gocryptfs /usr/local/bin/gocryptfs
 
